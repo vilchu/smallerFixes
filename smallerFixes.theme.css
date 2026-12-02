@@ -1701,18 +1701,18 @@ button.fieldButton_a9178b.removeButton_a9178b.button_9OQtot.lookLink_9OQtot.lowS
 *  ADD SERVER MODAL
 *
 */
-.container__23ba6 {
+.container_A2Hb-1 {
   --header-primary: #ddd;
   --header-secondary: #aaa;
   --text-normal: #fff;
   --interactive-normal: #aaa;
 }
 
-.container__23ba6 .lookBlank_9OQtot {
+.container_A2Hb-1 .lookBlank_9OQtot {
   color: hsl(var(--accent-hsl));
 }
 
-.container__23ba6 .inputWrapper_b-mzk1 {
+.container_A2Hb-1 .inputWrapper_b-mzk1 {
   background-color: transparent;
 }
 
@@ -3623,30 +3623,6 @@ div.typing_U9Tvvz.base_U9Tvvz.inTextChannel_U9Tvvz {
   padding-left: 2px;
   padding-right: 60px;
   border-radius: 8px 8px 0px 0px;
-}
-
-.form_z_gUBg:not(:has(.typing_U9Tvvz))::before {
-  content: "no one is yapping :(";
-  font-size: 14px;
-  color: var(--text-strong);
-  height: 14px;
-  right: 120px;
-  bottom: 10px;
-  z-index: 10;
-  opacity: 0.5;
-  font-weight: 500;
-}
-
-.form_z_gUBg:not(:has(.typing_U9Tvvz)):has(.channelTextAreaDisabled_2x8-Qn)::before {
-  content: "no one is yapping :(";
-  font-size: 14px;
-  color: var(--text-strong);
-  height: 14px;
-  right: 41px;
-  bottom: 10px;
-  z-index: 10;
-  opacity: 0.5;
-  font-weight: 500;
 }
 
 
