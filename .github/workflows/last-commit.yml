@@ -64,6 +64,25 @@ jobs:
           with open("/tmp/last-commit.json", "w") as file:
               json.dump(badge, file, indent=2)
 
+          import urllib.parse
+          import urllib.request
+          import xml.etree.ElementTree as ET
+
+          date_text = urllib.parse.quote(formatted_date)
+          options = urllib.parse.urlencode({
+              "style": badge["style"],
+              "logo": badge["namedLogo"],
+              "logoColor": badge["logoColor"],
+              "labelColor": badge["labelColor"]
+          })
+          url = f"https://img.shields.io/badge/Last_commit-{date_text}-{badge['color']}?{options}"
+          with urllib.request.urlopen(url, timeout=30) as response:
+              svg = response.read()
+          root = ET.fromstring(svg)
+          if root.tag != "{http://www.w3.org/2000/svg}svg" or formatted_date.lower() not in svg.decode().lower():
+              raise SystemExit("Badge image did not contain the expected date")
+          with open("/tmp/last-commit.svg", "wb") as file:
+              file.write(svg)
           print(formatted_date)
           PY
 
@@ -81,7 +100,8 @@ jobs:
 
           cp /tmp/last-commit.json last-commit.json
 
-          git add last-commit.json
+          cp /tmp/last-commit.svg last-commit.svg
+          git add last-commit.json last-commit.svg
 
           if ! git diff --cached --quiet; then
             git commit -m "Update last commit badge"
