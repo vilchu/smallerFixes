@@ -1,7 +1,7 @@
 /**
  * @name Smaller Fixes
  * @description my theme consisting of various theme snippets and stuff. I take no credit for anything'
- * @version 3.10.15
+ * @version 3.10.16
  * @author vilchu
  * @authorId 246276708242554890
  * @source https://github.com/vilchu/smallerFixes/blob/main/smallerFixes.theme.css
@@ -377,7 +377,6 @@ div[id="---new-messages-bar"] {
     --divider-color: hsla(var(--accent-hsl), var(--accent-opacity)) !important;
 }
 
-
 .jumpToPresentBar_j9Vvzj {
   bottom: 10px;
   padding-bottom: 0;
@@ -394,6 +393,21 @@ div[id="---new-messages-bar"] {
 
 .barButtonBase_j9Vvzj {
   color: var(--accent-text-color);
+}
+
+.isUnread_4TfzT5 {
+  border-color: hsla(var(--accent-hsl), var(--accent-opacity));
+}
+
+.isUnread_4TfzT5 .unreadPill_4TfzT5 {
+  background-color: hsla(var(--accent-hsl), var(--accent-opacity))!important;
+  color: var(--accent-text-color);
+  text-shadow: none;
+}
+
+.isUnread_4TfzT5 .unreadPillCapStroke_4TfzT5 {
+  color: hsla(var(--accent-hsl), var(--accent-opacity));
+  fill: hsla(var(--accent-hsl), var(--accent-opacity));
 }
 
 /*
@@ -1520,29 +1534,6 @@ button.fieldButton_a9178b.removeButton_a9178b.button_9OQtot.lookLink_9OQtot.lowS
   background-color: var(--textarea-block-color);
 }
 
-/*
-*
-*  MESSAGES
-*
-*/
-.isUnread_4TfzT5 {
-  border-color: hsla(var(--accent-hsl), var(--accent-opacity));
-}
-
-.isUnread_4TfzT5 .unreadPill_4TfzT5 {
-  background-color: hsla(var(--accent-hsl), var(--accent-opacity))!important;
-  color: var(--accent-text-color);
-  text-shadow: none;
-}
-
-#---new-messages-bar {
-  background: white!important;
-}
-
-.isUnread_4TfzT5 .unreadPillCapStroke_4TfzT5 {
-  color: hsla(var(--accent-hsl), var(--accent-opacity));
-  fill: hsla(var(--accent-hsl), var(--accent-opacity));
-}
 
 /*
 *
@@ -4085,14 +4076,15 @@ svg.spine_reDhww {
 /* ======================================= */
 :root {
   --account-panel-lightness: 0%;
-  --voice-panel-darkness: 35%;
+  --account-panel-darkness: 15%;
+  --voice-panel-darkness: 25%;
   --upper-button-lightness: 13%;
   --upper-button-hover: 20%;
   --lower-button-darkness: 28%;
   --lower-button-hover: 17%;
 }
 
-/* Brighten the native panel, including the space behind the lower buttons. */
+/* Shade the native panel and the space behind the lower buttons. */
 .panels_pog62O {
   border-radius: 10px !important;
   bottom: 3px !important;
@@ -4100,7 +4092,9 @@ svg.spine_reDhww {
   width: 290px;
   height: auto;
   padding-bottom: 60px;
-  box-shadow: inset 0 0 0 1000px rgb(255 255 255 / var(--account-panel-lightness)) !important;
+  box-shadow:
+    inset 0 0 0 1000px rgb(0 0 0 / var(--account-panel-darkness)),
+    inset 0 0 0 1000px rgb(255 255 255 / var(--account-panel-lightness)) !important;
 }
 
 .panels_pog62O .container_g6VwXp {
@@ -4142,6 +4136,40 @@ div.container_g6VwXp > div.container_AFi54G {
 div.panel_8eCwJY.activityPanel_pog62O {
   left: -1px;
   bottom: 3px;
+}
+
+/* Join the inner edges only while a game and voice chat are both visible.
+   Keep the normal corners and placement when either panel is on its own. */
+.panels_pog62O:has(.activityPanel_pog62O):has(.container_9U6LUN) {
+  row-gap: 0 !important;
+}
+
+.panels_pog62O:has(.container_9U6LUN) .activityPanel_pog62O {
+  left: 0 !important;
+  bottom: 0 !important;
+  margin-bottom: 0 !important;
+  border-bottom: 0 !important;
+  border-bottom-left-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+
+.panels_pog62O:has(.activityPanel_pog62O) .container_9U6LUN {
+  border-top: 0 !important;
+  border-top-left-radius: 0 !important;
+  border-top-right-radius: 0 !important;
+}
+
+/* Follow MusicThemeBlend's current tint while it is active.
+   The account area and the space behind its controls share one base.
+   Keep the darker overlay on the two upper panels and avoid a second tint. */
+@container style(--mt-blend-tint) {
+  body #app-mount .panels_pog62O:has(.container_g6VwXp) {
+    background: var(--mt-blend-tint) !important;
+  }
+
+  body #app-mount .panels_pog62O :is(.container_9U6LUN, .activityPanel_pog62O) {
+    background: rgb(0 0 0 / var(--voice-panel-darkness)) !important;
+  }
 }
 
 /* Account Container */
