@@ -1,7 +1,7 @@
 /**
  * @name Smaller Fixes
  * @description my theme consisting of various theme snippets and stuff. I take no credit for anything'
- * @version 3.10.16
+ * @version 3.10.20
  * @author vilchu
  * @authorId 246276708242554890
  * @source https://github.com/vilchu/smallerFixes/blob/main/smallerFixes.theme.css
@@ -1317,9 +1317,40 @@ button.fieldButton_a9178b.removeButton_a9178b.button_9OQtot.lookLink_9OQtot.lowS
 *  FRIENDS LIST
 *
 */
+/* Home pages have separate backgrounds behind their toolbars. Round the
+   page as well as the header so the artwork follows both top corners. */
+#app-mount .base_pog62O:has(.privateChannels_u88IQl) .page_pog62O,
+#app-mount .page_pog62O:has(.container_zrUwGA,.applicationStore_6U3jXZ,
+    .homeWrapper_8iSxT3,.shop_Mqg79R,.shopContainer_XBXDcd,.headerBar_ViLURN,
+    .container_ZTJWQo,.container_I4BhVZ,.header_zjGJlN,.questHomePage_iar92T),
+#app-mount .page_pog62O :is(.container_zrUwGA,.applicationStore_6U3jXZ,
+    .homeWrapper_8iSxT3,.shop_Mqg79R,.shopContainer_XBXDcd,.container_ZTJWQo,
+    .container_I4BhVZ,.questHomePage_iar92T,.headerBar_ViLURN,.headerBar_tSk_LE,
+    .header_zjGJlN,.header_iar92T),
+#app-mount .base_pog62O:has(.privateChannels_u88IQl) .page_pog62O .container_ybUK7Z {
+  border-top-left-radius: 15px !important;
+  border-top-right-radius: 15px !important;
+}
+
+/* Discord paints its own input inside the Friends search row. The outer
+   row also reserves room for the scrollbar, so keep that part clear. */
 .searchBar_wVFOQW {
-  background-color: rgba(var(--textarea-color), var(--textarea-alpha));
+  background: transparent !important;
+  box-shadow: none;
+  min-width: 0;
+}
+
+.searchBar_wVFOQW .wrapper_UcGqzv,
+.searchBar_wVFOQW.wrapper_UcGqzv {
+  --custom-input-border-radius: 17px;
+  --custom-input-background-color: rgba(var(--textarea-color), var(--textarea-alpha));
   border-radius: 17px;
+  background: var(--custom-input-background-color) !important;
+}
+
+.searchBar_wVFOQW .wrapper_UcGqzv:focus-within,
+.searchBar_wVFOQW.wrapper_UcGqzv:focus-within {
+  --custom-input-background-color: rgba(var(--textarea-color), var(--textarea-alpha-focus));
 }
 
 .searchBar_wVFOQW .input_a45028 {
@@ -2979,6 +3010,13 @@ body {
     width: calc(100% - 418px);
 }
 
+/* Forum search and New Post need space below the channel header.
+   Keep the floating header in regular chats and open thread panes. */
+.chat_z_gUBg:has(.container_BkGrJJ) > .subtitleContainer_z_gUBg {
+    position: relative;
+    flex: 0 0 auto;
+}
+
 /* active now cards */
 .itemCard_-7KzVR.wrapper_o3hXTo.outer_ERB-Vv.interactive_ERB-Vv.noBackground_ERB-Vv:hover {
   background-color: var(--background-modifier-hover) !important;
@@ -3868,7 +3906,7 @@ div.typing_U9Tvvz.base_U9Tvvz.inTextChannel_U9Tvvz {
 /* ==================================================== */
 /* ======= < SERVER CHANNEL MEMBERS COLOURS > ======= */
 /* ================================================= */
-.nameContainer_Wo4EpK:not(span.userName_g7esM5.container_Wo4EpK > span,div > a > span > span)::after {
+.members_86es0b .nameContainer_Wo4EpK:not(span.userName_g7esM5.container_Wo4EpK > span,div > a > span > span)::after {
   content: "";
   background: linear-gradient(-50deg,transparent, 75%, currentcolor);
   z-index: -10;
@@ -3880,7 +3918,7 @@ div.typing_U9Tvvz.base_U9Tvvz.inTextChannel_U9Tvvz {
   left: 0px;
   top: 0px;
 }
-.nameContainer_Wo4EpK{
+.members_86es0b .nameContainer_Wo4EpK{
   position: unset
 }
 .childContainer_J1Adu_ {
@@ -4052,7 +4090,7 @@ ul > li > [class*="interactive_"] {
   .privateChannels_u88IQl, /* DM panel */
   .clickable_f37cb1,
   .container_H5ozaj /* server panel */ {
-    background: color-mix(in srgb, transparent, black 10%) !important;
+    background: color-mix(in srgb, transparent, black 12%) !important;
   }
 }
 
@@ -4076,8 +4114,8 @@ svg.spine_reDhww {
 /* ======================================= */
 :root {
   --account-panel-lightness: 0%;
-  --account-panel-darkness: 15%;
-  --voice-panel-darkness: 25%;
+  --account-panel-darkness: 20%;
+  --voice-panel-darkness: 20%;
   --upper-button-lightness: 13%;
   --upper-button-hover: 20%;
   --lower-button-darkness: 28%;
@@ -4897,4 +4935,42 @@ li.containerDefault_Wx6SnQ > div:first-child:not(:only-child) {
   transform-origin: bottom center;
   --popout-scale-x: 1;
   --popout-scale-y: .975;
+}
+/* Match the MusicThemeBlend toolbar while a cover palette is active. */
+@container style(--mt-header-backdrop) {
+  #app-mount .page_pog62O :is(
+    .container_zrUwGA, .chat_z_gUBg:has(.chatContent_z_gUBg),
+    .questHomePage_iar92T, .container_ZTJWQo:not(.applicationStore_6U3jXZ *),
+    :is(.container_I4BhVZ,.scroller_jkJlMe):has(.container_e8rJ7m,.questGrid_M77IY2,.container_mAFzaJ,.container_ZTJWQo)
+  ) {
+    --sf-shade: linear-gradient(rgb(0 0 0 / 12%),rgb(0 0 0 / 12%));
+    background: var(--sf-shade),linear-gradient(var(--mt-blend-tint),var(--mt-blend-tint)),
+      var(--sf-shade),var(--mt-header-backdrop),var(--mt-tip-fill) !important;
+    background-attachment: fixed !important;
+    background-size: cover !important;
+    background-position: 0 0 !important;
+  }
+
+  /* Keep the columns from tinting the shared background a second time. */
+  #app-mount .container_zrUwGA :is(.tabBody_zrUwGA,.peopleColumn_zrUwGA,
+    .nowPlayingColumn_zrUwGA,[class^="friendsEmpty_"]),
+  #app-mount .chat_z_gUBg:has(.chatContent_z_gUBg) :is(.content_z_gUBg,
+    .chatContent_z_gUBg,.container_86es0b,.members_86es0b) {
+    background: transparent !important;
+  }
+
+  /* Active Now, including grouped voice sessions and their detail rows. */
+  #app-mount .nowPlayingColumn_zrUwGA :is(.itemCard_-7KzVR,.wrapper_o3hXTo,.emptyCard_-7KzVR) {
+    background: var(--mt-paint-full),var(--mt-tip-fill) !important;
+    box-shadow: none !important;
+  }
+  #app-mount .nowPlayingColumn_zrUwGA .itemCard_-7KzVR:hover {
+    background-image: var(--mt-paint-soft),var(--mt-paint-full) !important;
+  }
+  #app-mount .nowPlayingColumn_zrUwGA .wrapper_o3hXTo :is(.body_o3hXTo,.section_o3hXTo) {
+    background: transparent !important;
+  }
+  #app-mount .nowPlayingColumn_zrUwGA .wrapper_o3hXTo :is(.header_o3hXTo,.section_o3hXTo:hover) {
+    background: var(--mt-paint-soft) !important;
+  }
 }
