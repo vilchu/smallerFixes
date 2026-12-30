@@ -1,7 +1,7 @@
 # smallerFixes
 
 <p align="center">
-  <a href="https://github.com/vilchu/smallerFixes/commit/bc3155d4d07672d7cb93225b1529ae9306a342ff">
+  <a href="https://github.com/vilchu/smallerFixes/commit/5750080207084d15c0ef3abfb69b1b61637e3717">
     <img src="https://raw.githubusercontent.com/vilchu/smallerFixes/last-commit-badge/last-commit.svg" alt="Last commit">
   </a>
 </p>
