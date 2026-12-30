@@ -83,7 +83,7 @@
 
   /* nicer categories */
   --catagory-background: rgb(83, 51, 114);
-  --catagory-panel-background: rgb(42,40,84);
+  --catagory-panel-background: rgb(60, 63, 94);
   --catagory-radius: 10px;
   --catagory-spacing: 10px;
   --capitalizeName: none; /* Change to 'none' to remove capitalization of channel names */
@@ -102,7 +102,7 @@
   --inner-primary: 8px;
   --inner-secondary: 12px;
   --inner-tertiary: 16px;
-  --panel-colour: 57,45,95; /*hsl(225, 6%, 13%)*/
+  --panel-colour: 74, 55, 76; /*hsl(225, 6%, 13%)*/
   --panel-button-colour: rgb(101, 89, 121);
 
   --window-colour: hsl(220, 7%, 26%);
@@ -370,14 +370,13 @@
   background-color: var(--message-color-hover);
 }
 
-.newMessagesBar_j9Vvzj,
-.jumpToPresentBar_j9Vvzj {
-  background-color: hsla(var(--accent-hsl), var(--accent-opacity));
+.jumpToPresentBar_j9Vvzj,
+div[id="---new-messages-bar"] {
+    background-color: hsla(var(--accent-hsl), var(--accent-opacity)) !important;
+    border-radius: 0 0 var(--message-radius) var(--message-radius);
+    --divider-color: hsla(var(--accent-hsl), var(--accent-opacity)) !important;
 }
 
-.newMessagesBar_j9Vvzj {
-  border-radius: 0 0 var(--message-radius) var(--message-radius);
-}
 
 .jumpToPresentBar_j9Vvzj {
   bottom: 10px;
@@ -1531,9 +1530,13 @@ button.fieldButton_a9178b.removeButton_a9178b.button_9OQtot.lookLink_9OQtot.lowS
 }
 
 .isUnread_4TfzT5 .unreadPill_4TfzT5 {
-  background-color: hsla(var(--accent-hsl), var(--accent-opacity));
+  background-color: hsla(var(--accent-hsl), var(--accent-opacity))!important;
   color: var(--accent-text-color);
   text-shadow: none;
+}
+
+#---new-messages-bar {
+  background: white!important;
 }
 
 .isUnread_4TfzT5 .unreadPillCapStroke_4TfzT5 {
@@ -3382,6 +3385,7 @@ div[id='user-context-call'],
   background: var(--chat-bubble-mentioned-hover)
 }
 
+
 /* ======================================== */
 /* ======= < FULL COLOURED EMBEDS > ======= */
 /* ====================================== */
@@ -3962,11 +3966,16 @@ ul > li > [class*="interactive_"] {
 /* ============================================= */
 /* ======= < FANCY CHANNEL CATEGORIES > ======= */
 /* =========================================== */
+/* Adjust the category background here. The sidebar has its own setting below. */
+:is(#channels, [aria-label="Channels"]) .containerDefault_yOdhm_ ~ .containerDefault_Wx6SnQ,
+:is(#channels, [aria-label="Channels"]) :is(.containerDefault_yOdhm_, .voiceUserSummary_ysO7Gy, .container_reDhww, .voiceChannelsButton__29444) {
+  background-color: var(--background-secondary)!important; /* set color var(--catagory-background)*/
+}
+
 .sectionDivider_ysO7Gy{margin-bottom: var(--catagory-spacing)} /* Add space between catagory and home */
 [aria-label="Channels"] .containerDefault_yOdhm_ ~ .containerDefault_Wx6SnQ,
 [aria-label="Channels"] .containerDefault_yOdhm_, .voiceUserSummary_ysO7Gy,
 .container_reDhww {
-    background-color: var(--background-secondary)!important; /* set color var(--catagory-background)*/
     margin-left: 8px; padding-right: 8px; /* clean up formatting */
 }
 [aria-label="Channels"] .container_reDhww .containerDefault_Wx6SnQ {
@@ -4012,7 +4021,7 @@ ul > li > [class*="interactive_"] {
 
 .voiceChannelsButton__29444{
 	border-radius: 0 0 var(--catagory-radius) var(--catagory-radius);
-	background-color: var(--background-secondary)!important; /* var(--catagory-background) */
+
 	margin: 0 0 0 8px
 }
 
@@ -4044,18 +4053,19 @@ ul > li > [class*="interactive_"] {
 }
 
 .visual-refresh {
-  .privateChannels_u88IQl /* dm list */,
-  .scroller_Bce46W /* dm list inner */ {
+  .scroller_Bce46W /* DM list inner */ {
     background: none;
-}
-.sidebarList_pog62O /* channel list (includes dm list) */,
+  }
+
+  .sidebarList_pog62O, /* shared sidebar */
+  .privateChannels_u88IQl, /* DM panel */
   .clickable_f37cb1,
-  .container_H5ozaj /* channel list inner */ {
-      background: var(--background-base-lower)!important ; /* var(--catagory-panel-background)*/ 
+  .container_H5ozaj /* server panel */ {
+    background: color-mix(in srgb, transparent, black 10%) !important;
   }
 }
 
-/* thread color */
+/* thread colour */
 div.spineBorder_reDhww {
   background-color: hsla(147, 50%, 52%, 0.993) !important;
 }
@@ -4073,21 +4083,52 @@ svg.spine_reDhww {
 /* ========================================= */
 /* ======= < PROFILE PANEL THINGY > ======= */
 /* ======================================= */
-.panels_pog62O {
-  border-radius: 10px!important;
-  bottom: 3px!important;
-  left: calc(15px + var(--custom-guild-list-width))!important;
-  width: 290px;
-  background: var(--background-base-lowest)!important; /* rgb(var(--panel-colour)) */ 
-  height: auto;
-  padding-bottom: 60px;
-}
-.container_9U6LUN {
-  background: var(--background-base-lowest)!important; /* */
-  margin-top: -5px!important;
-  padding-bottom: 10px!important;
+:root {
+  --account-panel-lightness: 0%;
+  --voice-panel-darkness: 35%;
+  --upper-button-lightness: 13%;
+  --upper-button-hover: 20%;
+  --lower-button-darkness: 28%;
+  --lower-button-hover: 17%;
 }
 
+/* Brighten the native panel, including the space behind the lower buttons. */
+.panels_pog62O {
+  border-radius: 10px !important;
+  bottom: 3px !important;
+  left: calc(15px + var(--custom-guild-list-width)) !important;
+  width: 290px;
+  height: auto;
+  padding-bottom: 60px;
+  box-shadow: inset 0 0 0 1000px rgb(255 255 255 / var(--account-panel-lightness)) !important;
+}
+
+.panels_pog62O .container_g6VwXp {
+  background: transparent !important;
+}
+
+/* Voice and activity panels share the darker upper surface. */
+.panels_pog62O :is(.container_9U6LUN, .activityPanel_pog62O) {
+  background: rgb(0 0 0 / var(--voice-panel-darkness)) !important;
+}
+
+.container_9U6LUN {
+  margin-top: 0px !important;
+  padding-bottom: 10px !important;
+}
+
+/* Voice controls and activity actions. Keep Discord's icon state colours. */
+.panels_pog62O :is([class*="actionButtons_"], .container_9U6LUN, .activityPanel_pog62O) button {
+  border-radius: var(--button-radius) !important;
+  background: rgb(255 255 255 / var(--upper-button-lightness)) !important;
+  transition: background-color .15s ease-out;
+}
+
+.panels_pog62O :is([class*="actionButtons_"], .container_9U6LUN, .activityPanel_pog62O) button:enabled:hover {
+  background-color: rgb(255 255 255 / var(--upper-button-hover)) !important;
+}
+
+/* Profile Container */
 .container_AFi54G.fadeIn_AFi54G,
 div.container_g6VwXp > div.container_AFi54G {
   border-radius: 10px;
@@ -4096,61 +4137,61 @@ div.container_g6VwXp > div.container_AFi54G {
   left: 14px;
   top: 20px!important;
 }
+
+/* Activity Panel */
 div.panel_8eCwJY.activityPanel_pog62O {
-background: var(--background-base-lowest)!important; /* rgb(var(--panel-colour)) */
-left: -1px;
-bottom: 3px;
+  left: -1px;
+  bottom: 3px;
 }
+
+/* Account Container */
 .container_AFi54G.fitInAccount_AFi54G {
-  background: var(--background-primary);
+  background: transparent;
   border-radius: var(--radius-secondary);
   margin: 1px 0px 0px 5px!important;
   width: 280px;
 }
+
+/* Profile Nameplate */
 .accountPopoutButtonWrapper_g6VwXp.plated_g6VwXp {
   left: 14px;
   top: 15px;
 }
 
+/* Platform Icons */
 .theme-dark .newProfileActivityStyles .platformIcon_ZbIvmP,
 .theme-light .newProfileActivityStyles .platformIcon_ZbIvmP {
   top: 40px;
 }
 
-.buttons_g6VwXp > button,
-.button_Y-8oZW.buttonChevron_gKpIZP,
-.button_Y-8oZW.audioButtonWithMenu_gKpIZP {
-  border-radius: var(--button-radius);
-  --inversed-overlay: #36373E;
-  background: var(--chat-background-default)!important; /* var(--panel-button-colour) */ 
-  transition: color .15s ease-out, background-color .15s ease-out;
+/* Lower button layout */
+.panels_pog62O :is(.buttons_g6VwXp > button, .button_Y-8oZW.buttonChevron_gKpIZP, .button_Y-8oZW.audioButtonWithMenu_gKpIZP) {
   top: 65px;
   right: 115px;
   min-width: 40px;
   margin: 2px;
 }
 
-/* User Area Icon Recolor where the mic etc is */
-.panels_pog62O .lottieIcon_69Onuk :not(defs *)[fill][fill-opacity] {
-  fill: hsl(215, 9%, 73%);
-}
-.lottieIcon_69Onuk>svg>g>g>g:nth-child(1)>g>g:nth-child(2)>g:nth-child(2)>path {
-  stroke: hsl(215, 9%, 73%);
-}
-.postEnrollmentBackground__24e2c.postEnrollmentBackgroundCollapsed__24e2c {
-  background-color: var(--panel-colour) !important;
+/* Account controls, including microphone and headphone menu arrows */
+.panels_pog62O :is(.buttons_g6VwXp button, .button_Y-8oZW.buttonChevron_gKpIZP, .button_Y-8oZW.audioButtonWithMenu_gKpIZP) {
+  border-radius: var(--button-radius);
+  background: rgb(0 0 0 / var(--lower-button-darkness)) !important;
+  transition: color .15s ease-out, background-color .15s ease-out;
 }
 
-div.buttons_g6VwXp > div > div > button,
-div.buttons_g6VwXp > div > button {
-  background-color: #36373E!important;
+.panels_pog62O :is(.buttons_g6VwXp button, .button_Y-8oZW.buttonChevron_gKpIZP, .button_Y-8oZW.audioButtonWithMenu_gKpIZP):enabled:hover {
+  background-color: rgb(0 0 0 / var(--lower-button-hover)) !important;
+}
+
+/* Quest Background */
+.postEnrollmentBackground__24e2c.postEnrollmentBackgroundCollapsed__24e2c {
+  background-color: transparent!important;
 }
 
 /* quest bitch ass thing */
 div.mask_jdr5pz > div > div {
   border-radius: 15px!important;
 }
-
 
 /* ========================================== */
 /* ======= < PROFILE MODIFICATIONS > ======= */
