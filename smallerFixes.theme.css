@@ -1,7 +1,7 @@
 /**
  * @name Smaller Fixes
  * @description my theme consisting of various theme snippets and stuff. I take no credit for anything'
- * @version 3.10.27
+ * @version 3.10.28
  * @author vilchu
  * @authorId 246276708242554890
  * @source https://github.com/vilchu/smallerFixes/blob/main/smallerFixes.theme.css
@@ -608,6 +608,13 @@ div[id="---new-messages-bar"] {
 .pill_snX-u4.selected_snX-u4 .lineClamp1__92431 {
   color: hsl(var(--accent-hsl));
 }
+
+/* Forum posts | Opaque React to Post toolbar */
+#app-mount :is(.container_HeWz1C, .header_HeWz1C) {
+  background: var(--mt-paint-soft, linear-gradient(transparent, transparent)),
+              var(--mt-tip-fill, rgb(from var(--background-base-lower, light-dark(#f2f3f5, #18191c)) r g b / 1)) !important;
+}
+
 
 /*
 *
