@@ -1,7 +1,7 @@
 /**
  * @name Smaller Fixes
  * @description my theme consisting of various theme snippets and stuff. I take no credit for anything'
- * @version 3.10.21
+ * @version 3.10.27
  * @author vilchu
  * @authorId 246276708242554890
  * @source https://github.com/vilchu/smallerFixes/blob/main/smallerFixes.theme.css
@@ -1894,7 +1894,7 @@ button.fieldButton_a9178b.removeButton_a9178b.button_9OQtot.lookLink_9OQtot.lowS
   width: 445px!important;
 }
 
-.visual-refresh [class^="layer_"] > form > [class^="focusLock__"] {
+.visual-refresh [class^="layer_"] > form > .focusLock__KoJTP {
   position: relative;
   max-height: calc(100vh - var(--space-24) * 3);
   top: calc(var(--space-24) / 2);
@@ -2968,6 +2968,7 @@ body {
   border-radius:  0px 0px 0px  10px !important;
 }
 
+
 /* =================================== */
 /* ======= < WHOLE ASS LOOK > ======= */
 /* ================================= */
@@ -2995,7 +2996,6 @@ body {
 .flex_hkRWAH.flex_HjOfxu.horizontalReverse_hkRWAH.horizontalReverse_d76671.flex_HjOfxu.directionRowReverse_f644aa.justifyStart_HjOfxu.alignStretch_HjOfxu.noWrap_HjOfxu.footer-31IekZ.footerSeparator-VzAYwb {
   background-color: var(--background-floating);
 }
-
 
 /* members and search bar place */
 .subtitleContainer_z_gUBg {
@@ -3081,6 +3081,7 @@ body {
   }
 }
 
+
 /* ============================================= */
 /* ======= < MUSICTHEMEBLEND SUPPORT > ======= */
 /* ============================================= */
@@ -3123,15 +3124,16 @@ body {
   }
 }
 
+
 /* ============================== */
 /* ======= < HOME ICON > ======= */
 /* ============================ */
 /* Remove SVG Icon [home] */
-[class*=guilds] [class*=childWrapper]>svg:not([class*=favoriteIcon]) {
+:is(.guilds_pog62O,.guilds_f4otTL) :is(.childWrapper_JJ-hgR,.childWrapper_x35RJ4)>svg:not([class*=favoriteIcon]) {
   display: var(--discord-icon);
 }
 
-[class*=guilds] [class*=childWrapper]:has(svg:not([class*=favoriteIcon]))::before {
+:is(.guilds_pog62O,.guilds_f4otTL) :is(.childWrapper_JJ-hgR,.childWrapper_x35RJ4):has(svg:not([class*=favoriteIcon]))::before {
   content: '';
   display: var(--home-icon) !important;
   position: absolute;
@@ -3140,7 +3142,7 @@ body {
   background: var(--home-icon-url) center/contain no-repeat;
 }
 
-[class*=guilds] .childWrapper_JJ-hgR.childWrapperNoHoverBg_JJ-hgR {
+:is(.guilds_pog62O,.guilds_f4otTL) .childWrapper_JJ-hgR.childWrapperNoHoverBg_JJ-hgR {
   background-color: transparent !important;
 }
 
@@ -3153,6 +3155,7 @@ body {
   background: transparent !important;
 }
 
+
 /* ========================================== */
 /* ======= < TEXT SELECTION COLOUR > ======= */
 /* ======================================== */
@@ -3163,6 +3166,7 @@ body {
 .highlight {
   background: hsla(var(--mention-colour), 0.75) !important;
 }
+
 
 /* ======================================== */
 /* ======= < HI-COLOUR MENTIONS > ======= */
@@ -3260,6 +3264,7 @@ div[class*='replying']::before {
   content: unset;
 }
 
+
 /* ================================= */
 /* ======= < REMOVE STUFF > ======= */
 /* =============================== */
@@ -3326,7 +3331,7 @@ div[id='user-context-call'],
   display: var(--boost);
 }
 
-[class*=tree_] [class*=footer_] {
+.tree_5dqHTG [class*=footer_] {
   display: var(--discover);
 }
 
@@ -3334,7 +3339,7 @@ div[id='user-context-call'],
   bottom: var(--discover-indicator);
 }
 
-[class*=form-] [class*=attachButton_] {
+[class*=form-] :is(.attachButton_2x8-Qn,.attachButton_omcAqa,.attachButton_7TM4SO) {
   display: var(--upload);
 }
 /*[class*=form-] [class*=button_][aria-label="Send a gift"]*/.container_ejC3ZL:not(.button_F7qvhY.md_F7qvhY.primary_F7qvhY.fullWidth_F7qvhY) {
@@ -3343,13 +3348,13 @@ div[id='user-context-call'],
 /*[class*=form-] [class*=button_][aria-label="Open GIF picker"]*/.button_2x8-Qn.button_hfM7yP {
   display: var(--gif);
 }
-[class*=form-] [class*=button_][aria-label="Open sticker picker"] {
+[class*=form-] .button_2x8-Qn[aria-label="Open sticker picker"] {
   display: var(--sticker);
 }
-[class*=form-] [class*=button_][aria-label="Select emoji"] {
+[class*=form-] .button_2x8-Qn[aria-label="Select emoji"] {
   display: var(--emoji);
 }
-[class*=form-] [class*=channelAppLauncher_] {
+[class*=form-] .channelAppLauncher_s8hOwn {
   display: var(--activity);
 }
 
@@ -3362,6 +3367,7 @@ div[id='user-context-call'],
 [class*=privateChannels_] [href="/shop"] {
   display: var(--shop);
 }
+
 
 /* ========================== */
 /* ======= < ICONS > ======= */
@@ -3382,6 +3388,7 @@ div[id='user-context-call'],
 .searchBar_i16Ad0 {
   background-color: var(--chat-background-default)!important; /* rgb(53, 51, 107) */
 }
+
 
 /* =================================== */
 /* ======= < TIMESTAMP ICON > ======= */
@@ -3415,6 +3422,7 @@ div[id='user-context-call'],
   line-height: 1;
 }
 
+
 /* ====================================== */
 /* ======= < JOINED VOICE ICON > ======= */
 /* ==================================== */
@@ -3422,12 +3430,14 @@ div[id='user-context-call'],
   color: var(--status-positive);
 }
 
+
 /* ================================== */
 /* ======= < REORDER STUFF > ======= */
 /* ================================ */
 .iconWrapper_ybUK7Z {
   order: -1;
 }
+
 
 /* ============================================ */
 /* ======= < SERVER HOVER MUTED TEXT > ======= */
@@ -3439,6 +3449,7 @@ div[id='user-context-call'],
 [class^=tooltip] /* Allow the server tooltip to fit the entire server name in one line */ {
   max-width: unset !important; 
 }
+
 
 /* ==================================== */
 /* ======= < BUBBLE MESSAGES > ======= */
@@ -3518,6 +3529,12 @@ div[id='user-context-call'],
 .cozyMessage_SY_P2T.mentioned_SY_P2T:not(.groupStart_SY_P2T)>.contents_2i8Bfm>.markup_ku1OHH:not(:empty, .searchResultsWrap_QHVbp3 *):hover {
   background: var(--chat-bubble-mentioned-hover)
 }
+/* BUBBLE MESSAGES | Keep grouped media at Discord's 550px width plus bubble padding. */
+.container_YUQhib > .visualMediaItemContainer_idVBIj:not(.isInAppComponentsV2_idVBIj,.isClipEmbed_idVBIj):has(
+  .oneByTwoGrid_idVBIj, .twoByTwoGrid_idVBIj, .threeByThreeGrid_idVBIj
+) {
+  max-width: min(100%, calc(550px + 2 * 8px)) !important;
+}
 
 
 /* ======================================== */
@@ -3546,6 +3563,7 @@ div[id='user-context-call'],
     border-left-width: 5px;
 }
 
+
 /* ======================================== */
 /* ======= < JUMP TO PRESENT BAR > ======= */
 /* ====================================== */
@@ -3568,6 +3586,7 @@ div[id='user-context-call'],
         flex: 0;
     }
 }
+
 
 /* ======================================= */
 /* ========== < ROLE COLOURS > ========== */
@@ -3762,7 +3781,6 @@ div.typing_U9Tvvz.base_U9Tvvz.inTextChannel_U9Tvvz {
   padding-right: 60px;
   border-radius: 8px 8px 0px 0px;
 }
-
 
 /* -------------------------------------------------------- */
 /* 🎨 Make category header background transparent */
@@ -4008,6 +4026,7 @@ div.typing_U9Tvvz.base_U9Tvvz.inTextChannel_U9Tvvz {
   display: block;
 }
 
+
 /* ==================================================== */
 /* ======= < SERVER CHANNEL MEMBERS COLOURS > ======= */
 /* ================================================= */
@@ -4031,7 +4050,6 @@ div.typing_U9Tvvz.base_U9Tvvz.inTextChannel_U9Tvvz {
 }
 
 /* DM members */
-
 ul > li > [class*="interactive_"] {
   border-radius: var(--gDM-border-radius);
   margin: 0.3px;
@@ -4266,6 +4284,7 @@ li.containerDefault_Wx6SnQ > div:first-child:not(:only-child) {
   padding-inline: var(--space-4);
 }
 
+
 /* ========================================== */
 /* ======= < UNREAD & MENTION BARS > ======= */
 /* ========================================== */
@@ -4432,6 +4451,7 @@ li.containerDefault_Wx6SnQ > div:first-child:not(:only-child) {
   display: none;
 }
 
+
 /* ========================================= */
 /* ======= < PROFILE PANEL THINGY > ======= */
 /* ======================================= */
@@ -4582,6 +4602,7 @@ div.mask_jdr5pz > div > div {
   border-radius: 15px!important;
 }
 
+
 /* ========================================== */
 /* ======= < PROFILE MODIFICATIONS > ======= */
 /* ======================================== */
@@ -4589,12 +4610,12 @@ div.mask_jdr5pz > div > div {
 [class^=viewFullBio_] {
   display: none;
 }
-[class^=inner_]>[class^=body_] [class^="descriptionClamp_"] {
+[class^=inner_]>[class^=body_] :is(.descriptionClamp_bPviaV,.descriptionClamp_BcddaK) {
   -webkit-line-clamp: unset;
   line-clamp: unset;
   transition: max-height 1s ease;
 }
-[class^=inner_]>[class^=body_] [class^="descriptionClamp_"]:hover {
+[class^=inner_]>[class^=body_] :is(.descriptionClamp_bPviaV,.descriptionClamp_BcddaK):hover {
   max-height: 112px;
   overflow-y: auto;
 
@@ -4614,14 +4635,13 @@ div.mask_jdr5pz > div > div {
   }
 }
 
-
 /* link colour in bio*/
 .anchor_R6ReNl.anchorUnderlineOnHover_R6ReNl {
   color: hsl(0, 60%, 76%)!important;
 }
 
 /* Unclamp status bubble size in user popout */
-[class^="userPopoutInner_"] [class^="statusBubble_"] [class*="clamp_"] {
+[class^="userPopoutInner_"] [class^="statusBubble_"] .clamp_gm1x0B {
   -webkit-line-clamp: unset;
   line-clamp: unset;
   max-height: unset !important;
@@ -4641,10 +4661,10 @@ div.mask_jdr5pz > div > div {
 .avatar_2i8Bfm.clickable_2i8Bfm {
   border-radius: 28%!important;
 }
-[class^=message_]:hover [class^=avatar_] {
+[class^=message_]:hover .avatar_2i8Bfm {
   border-radius: 28%!important
 }
-[class^=message_]:not(:hover) [class^=avatar_] {
+[class^=message_]:not(:hover) .avatar_2i8Bfm {
   border-radius: 28%!important
 }
 
@@ -4666,6 +4686,7 @@ div.mask_jdr5pz > div > div {
 #app-mount .profileContentColumns_s3DB6Y { 
   --sf-profile-gap: 32px; gap: var(--sf-profile-gap);
 }
+
 
 /* ======================================= */
 /* ======= < POPOUT ANIMATIONS > ======= */
@@ -4747,6 +4768,7 @@ div.mask_jdr5pz > div > div {
   border-radius: 1rem;
 }
 
+
 /* ====================================== */
 /* ======= < DM PROFILE WIDTH > ======= */
 /* ==================================== */
@@ -4760,18 +4782,15 @@ div.mask_jdr5pz > div > div {
 }
 
 
-
-
 /* ======================================================================================================================================= */
 /* ============================================================== < CRAP > ============================================================== */
 /* ===================================================================================================================================== */
-
 /* gift star wrong side*/
 [class*='gifFavoriteButton_'] {
   background-color: transparent;
 }
 /* Pin page switcher to bottom of search results */
-[class^=searchResultsWrap_] [class^=container_]:has([class^=pageControlContainer_]){
+.searchResultsWrap_QHVbp3 [class^=container_]:has([class^=pageControlContainer_]){
   position: sticky;
   bottom: 0px;
   z-index: 999;
@@ -5023,3 +5042,119 @@ nav.guilds_pog62O {
 }
 
 /* ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- */
+
+
+/* SEND MESSAGE BAR | Forward To only */
+#app-mount :is([role="dialog"], .container_dvN-MP, .root__KoJTP, .modal_sg1OPw):has(
+  .messageInput_yLOKc6, .destinationRow_yW5Dvc, .destinationRow_dhbHaH,
+  .forwardPreview_RY09g2, .forwardPreview_N34jMW, .forwardPreview_IHYJU0, .forwardPreview_vpXHXg
+) {
+  /* Let the dialog tint show through. Keep row hover and checkbox states. */
+  [role="listbox"], [role="list"]:has(.destinationRow_yW5Dvc, .destinationRow_dhbHaH) {
+    background: transparent !important;
+  }
+  .channelTextArea_2x8-Qn {
+    min-width: 0;
+    border-radius: var(--radius-sm, 8px);
+    background: var(--input-background-default, rgb(0 0 0 / 15%));
+    background: color-mix(in srgb, var(--mt-tip-fill, var(--input-background-default)) 40%, transparent);
+  }
+  .channelTextArea_2x8-Qn:focus-within {
+    outline: 1px solid var(--input-border-active, var(--brand-500));
+    outline-offset: -1px;
+  }
+  .inner_2x8-Qn {
+    margin: 0 !important;
+    padding-inline: 10px 4px !important;
+    align-items: flex-end;
+    min-width: 0;
+  }
+  .textArea_2x8-Qn {
+    flex: 1 1 0%;
+    width: auto !important;
+    min-width: 0;
+    margin: 0 !important;
+    padding-inline: 0 !important;
+  }
+  .channelTextArea_2x8-Qn :is([role="textbox"], .placeholder_q99V_-, [class^="placeholder_"]) {
+    margin-inline: 0 !important;
+    padding-inline: 0 !important;
+  }
+  .buttons_2x8-Qn {
+    flex: none;
+    align-items: center;
+    margin-inline: 4px 0;
+  }
+  .emojiButton_SjG8Ug {
+    width: 32px !important;
+    height: 32px !important;
+    margin: 0 !important;
+    background: transparent !important;
+    filter: none;
+    backdrop-filter: none;
+  }
+  .emojiButton_SjG8Ug:hover { background: var(--interactive-background-hover) !important; }
+}
+
+/* Forward To | Clear the recipient stack, including nested menus and scroll layers. */
+#app-mount :is([role="dialog"], .container_dvN-MP, .root__KoJTP, .modal_sg1OPw):has(
+  .messageInput_yLOKc6, .destinationRow_yW5Dvc, .destinationRow_dhbHaH, .search_yW5Dvc
+) {
+  :is([role="menu"], [role="listbox"], [role="list"], [role="grid"],
+      [data-list-id], .scrollerBase_JFqgFB, .content_JFqgFB, .menu_M3qk4j,
+      [class^="autocomplete_"]):not([role="dialog"]),
+  /* Match the list wrappers without checking every div in chat. */
+
+
+
+  .menu_M3qk4j::before {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  :is(.destinationRow_yW5Dvc,.destinationRow_dhbHaH,[role="option"],[role="menuitemcheckbox"]) {
+    background-image: none !important;
+    &:not(:hover,:focus-within,[aria-selected="true"],[aria-checked="true"]) {
+      background-color: transparent !important;
+    }
+  }
+}
+
+/* SEND MESSAGE BAR | Inline editing has no attachment button. */
+#app-mount .channelTextArea_SY_P2T {
+  &, .scrollableContainer_2x8-Qn {
+    background: transparent !important;
+  }
+  .inner_2x8-Qn {
+    padding-inline: 0;
+    margin-inline: 0 !important;
+    gap: 24px;
+  }
+  .textArea_2x8-Qn {
+    flex: 1 1 0%;
+    width: auto !important;
+    min-width: 0;
+    margin-inline: 0 !important;
+    border-radius: var(--channeltextarea-rounding, 18px);
+    background-color: rgb(0 0 0 / 25%) !important;
+    backdrop-filter: blur(4px);
+    filter: drop-shadow(0 0 .5rem rgb(8 8 12 / 20%));
+  }
+  .buttons_2x8-Qn {
+    flex: none;
+    margin-inline: 0;
+    align-items: center;
+  }
+  .emojiButton_SjG8Ug {
+    margin: 0 !important;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--channeltextarea-button-rounding, 50%);
+    background-color: rgb(0 0 0 / 25%) !important;
+  }
+}
+
+/* Forward To | Remove the scroll fade directly under Search. */
+#app-mount :is(.container_dvN-MP,[role="dialog"]):has(.search_yW5Dvc,.messageInput_yLOKc6,
+    .destinationRow_yW5Dvc,.destinationRow_dhbHaH) .bodyControls_dvN-MP::after {
+    content:none!important;
+}
